@@ -1,5 +1,9 @@
 Revision history for "ML::NLPTemplateEngine"
 
+0.1.10 2026-12-29
+    - Using separate ingestion modules for CSV and JSON data ingestion.
+        - Still using CSV data, but the intent is JSON to be the primary ingestion format.
+
 0.1.9 2026-05-01
     - Added template for Raku LSAMon workflow.
         - For the (new) package "ML::LatentSemanticAnalyzer".
