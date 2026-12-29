@@ -170,7 +170,13 @@ multi sub ConvertCSVDataForType(@dsTESpecs, Str $dataType where *eq "Shortcuts")
 our proto ConvertCSVData(|) is export {*}
 
 multi sub ConvertCSVData($fileName where *.IO.f) {
-    my @dsTESpecs = $TextCSV.csv(in => $fileName, headers => 'auto');
+    check-TextCSV('CSV file importing');
+    if $! {
+        note $!.^name;
+        die 'Cannot import PDF file. Is "PDF::Extract" installed?';
+    }
+    my $csv := $TextCSV.new();
+    my @dsTESpecs = $csv.csv(file => $fileName, headers => 'auto');
     return ConvertCSVData(@dsTESpecs);
 }
 
