@@ -7,20 +7,24 @@
     ],
     "auth": "zef:antononcube",
     "depends": [
-        "ML::FindTextualAnswer:ver<0.2.7+>",
+        "Clipboard:ver<0.1.2>",
         "Data::TypeSystem:ver<0.1.2+>",
         "Hash::Merge:ver<2.0.0+>:api<2+>",
-        "Text::CSV:ver<0.010+>",
-        "Clipboard:ver<0.1.2>"
+        "JSON::Fast:ver<0.19+>",
+        "ML::FindTextualAnswer:ver<0.2.7+>"
     ],
     "build-depends": [],
     "provides": {
         "ML::NLPTemplateEngine": "lib/ML/NLPTemplateEngine.rakumod",
         "ML::NLPTemplateEngine::Core": "lib/ML/NLPTemplateEngine/Core.rakumod",
-        "ML::NLPTemplateEngine::Ingestion": "lib/ML/NLPTemplateEngine/Ingestion.rakumod"
+        "ML::NLPTemplateEngine::Ingestion": "lib/ML/NLPTemplateEngine/Ingestion.rakumod",
+        "ML::NLPTemplateEngine::IngestionCSV": "lib/ML/NLPTemplateEngine/IngestionCSV.rakumod",
+        "ML::NLPTemplateEngine::Utilities": "lib/ML/NLPTemplateEngine/Utilities.rakumod"
     },
     "resources": [
-        "dfQASParameters.csv"
+        "dfQASParameters.csv",
+        "qas-parameters.json",
+        "qas-parameters-send-mail.json"
     ],
     "license": "Artistic-2.0",
     "tags": [
