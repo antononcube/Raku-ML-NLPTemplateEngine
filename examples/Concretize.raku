@@ -5,7 +5,7 @@ use v6.d;
 use ML::NLPTemplateEngine;
 my $lang = 'WL';
 my $llm = 'ollama';
-my $model = 'gemma4:26b';
+my $model = 'gemma4:31b';
 
 my @commands = [
     'Make a classifier with the method RandomForest over the data dfTitanic; show precision and accuracy; plot True Positive Rate vs Positive Predictive Value.',

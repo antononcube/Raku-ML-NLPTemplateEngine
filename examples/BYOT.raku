@@ -11,8 +11,8 @@ use Data::Importers;
 use JSON::Fast;
 
 my $lang = 'WL';
-my $llm = 'gemini';
-my $model = 'gemini-2.0-flash';
+my $llm = 'ollama';
+my $model = 'gemma4:31b';
 
 my $url = 'https://raw.githubusercontent.com/antononcube/NLP-Template-Engine/main/TemplateData/dsQASParameters-SendMail.csv';
 my @dsSendMail = data-import($url, headers => 'auto');
@@ -21,6 +21,7 @@ records-summary(@dsSendMail, field-names => <DataType WorkflowType Group Key Val
 
 say add-template-data(@dsSendMail);
 
-say concretize('SendMail',
+say concretize(
         "Send email to joedoe@gmail.com with content RandomReal[343], and the subject this is a random real call.",
+        template => 'SendMail',
         :$lang, :$llm, :$model, max-tokens => 300, temperature => 0.3):!echo;
