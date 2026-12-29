@@ -2,6 +2,7 @@ unit module ML::NLPTemplateEngine::Core;
 
 use ML::FindTextualAnswer;
 use ML::NLPTemplateEngine::Ingestion;
+use ML::NLPTemplateEngine::IngestionCSV;
 use Hash::Merge;
 
 #===========================================================
