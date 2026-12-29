@@ -1,0 +1,106 @@
+{
+  "SendMail": {
+    "Questions": {
+      "What it the body": {
+        "TypePattern": "_String",
+        "Threshold": "0.35",
+        "Parameter": "body",
+        "ContextWordsToRemove": "{\"content\", \"body\"}"
+      },
+      "Who the email is from": {
+        "Threshold": "0.35",
+        "ContextWordsToRemove": "{\"from\", \"email\", \"mail\", \"send\", \"it\", \"recipient\", \"addressee\", \"address\"}",
+        "Parameter": "from",
+        "TypePattern": "{_String..}"
+      },
+      "Who is it from": {
+        "Threshold": "0.35",
+        "TypePattern": "{_String..}",
+        "ContextWordsToRemove": "{\"from\", \"email\", \"mail\", \"send\", \"it\", \"recipient\", \"addressee\", \"address\"}",
+        "Parameter": "from"
+      },
+      "Who is the receiver": {
+        "ContextWordsToRemove": "{\"to\", \"email\", \"mail\", \"send\", \"it\", \"recipient\", \"addressee\", \"address\"}",
+        "TypePattern": "{_String..}",
+        "Threshold": "0.35",
+        "Parameter": "to"
+      },
+      "What it the content": {
+        "Threshold": "0.35",
+        "Parameter": "body",
+        "TypePattern": "_String",
+        "ContextWordsToRemove": "{\"content\", \"body\"}"
+      },
+      "Which email address": {
+        "Threshold": "0.35",
+        "Parameter": "to",
+        "ContextWordsToRemove": "{\"to\", \"email\", \"mail\", \"send\", \"it\", \"recipient\", \"addressee\", \"address\"}",
+        "TypePattern": "{_String..}"
+      },
+      "What it the title": {
+        "Parameter": "subject",
+        "TypePattern": "_String",
+        "ContextWordsToRemove": "{\"subject\", \"title\"}",
+        "Threshold": "0.4"
+      },
+      "Which files to attach": {
+        "Threshold": "0.35",
+        "ContextWordsToRemove": "{\"content\", \"body\"}",
+        "TypePattern": "{_String..}",
+        "Parameter": "body"
+      },
+      "Who to send the email to": {
+        "Threshold": "0.35",
+        "TypePattern": "{_String..}",
+        "Parameter": "to",
+        "ContextWordsToRemove": "{\"to\", \"email\", \"mail\", \"send\", \"it\", \"recipient\", \"addressee\", \"address\"}"
+      },
+      "What subject": {
+        "ContextWordsToRemove": "{\"subject\", \"title\"}",
+        "TypePattern": "_String",
+        "Parameter": "subject",
+        "Threshold": "0.4"
+      },
+      "Who to send it to": {
+        "Threshold": "0.35",
+        "Parameter": "to",
+        "TypePattern": "{_String..}",
+        "ContextWordsToRemove": "{\"to\", \"email\", \"mail\", \"send\", \"it\", \"recipient\", \"addressee\", \"address\"}"
+      },
+      "Which api key": {
+        "TypePattern": "{_String..}",
+        "Threshold": "0.45",
+        "Parameter": "apiKey",
+        "ContextWordsToRemove": "{\"api\", \"key\"}"
+      }
+    },
+    "Templates": {
+      "AutoHotKey": {
+        "Template": "!^m::\ntoWho := `from`\nccWho := `to`\nsubject := \"`subject`\"\nbody := \"`body`\"\nRun outlook.exe\nWinWait, Inbox\nSleep 1000\nSend {Ctrl down}{Shift down}m{Ctrl up}{Shift up}\nSend %toWho%{Esc}\nSend {Tab}\nSend %ccWho%{Esc}\nSend {Tab}\nSend %subject%\nSend {Tab}\nSend %body%\nSleep 1000\nMsgBox,4,,Would You Like To Send This Email??\nIfMsgBox Yes\n                Send {Alt down}s{Alt up}\nreturn"
+      },
+      "RakuSendGrid": {
+        "Template": "\nmy $sendgrid = Email::SendGrid.new(api-key => `apiKey`);\n$sendgrid.send-mail:\n        from => address(`from`, 'Sender name'),\n        to => address(`to`, 'Recipient name'),\n        subject => '`subject`',\n        content => {\n            'text/plain' => '`body`',\n            'text/html' => '<strong>`bodyHTML`</strong>'\n        };\nCATCH {\n    default {\n        note await .response.body;\n    }\n}"
+      },
+      "WL": {
+        "Template": "SendMail[<|\"To\"->`to`,\"Subject\"->\"`subject`\",\"Body\"->`body`,\"AttachedFiles\"->`attachedFiles`|>]"
+      }
+    },
+    "Shortcuts": {
+      "All": {
+        "Emailing": "SendMail",
+        "SendMail": "SendMail"
+      }
+    },
+    "Defaults": {
+      "All": {
+        "attachedFiles": "None",
+        "bodyHTML": "None",
+        "subject": "Attempt",
+        "apiKey": "Automatic",
+        "body": "None",
+        "to": "None",
+        "from": "Automatic"
+      }
+    }
+  }
+}
