@@ -383,7 +383,8 @@
         "ProgrammingEnvironment": "ProgrammingEnvironment",
         "System": "ProgrammingEnvironment"
       }
-    }
+    },
+    "Templates": []
   },
   "QRMon": {
     "Defaults": {
