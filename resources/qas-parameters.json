@@ -17,11 +17,11 @@
         ],
         "Parameter": "data",
         "Questions": [
-          "Using which dataset",
           "Which dataset to use",
+          "Which data to use",
+          "Using which dataset",
           "Which data",
           "For which dataset",
-          "Which data to use",
           "For which data",
           "Over which dataset"
         ],
@@ -36,8 +36,9 @@
         ],
         "Parameter": "measurementFuncs",
         "Questions": [
+          "Which classifier measurements",
+          "Which classifier evaluation metrics",
           "Which measurements",
-          "Which evaluation metrics",
           "Classifier measurements"
         ],
         "Threshold": 0.35e0,
@@ -47,9 +48,9 @@
         "Parameter": "method",
         "Questions": [
           "Which classifier method",
-          "How to classify",
+          "Which classifier algorithm",
           "What kind of classifier",
-          "Which classifier algorithm"
+          "How to classify"
         ],
         "Threshold": 0.66e0,
         "TypePattern": "_String"
@@ -66,7 +67,8 @@
       "splitRatio": {
         "Parameter": "splitRatio",
         "Questions": [
-          "Training vs testing data  ratio",
+          "What is training vs testing data ratio",
+          "Training vs testing data ratio",
           "What is the split ratio",
           "Which split ratio to use"
         ],
@@ -129,9 +131,9 @@
         ],
         "Parameter": "measurementFuncs",
         "Questions": [
-          "Which evaluation metrics",
-          "Classifier measurements",
-          "Which measurements"
+          "Which classifier measurements to use",
+          "Which classifier evaluation metrics",
+          "Classifier measurements"
         ],
         "Threshold": 0.35e0,
         "TypePattern": "{_String..}"
@@ -150,8 +152,8 @@
       "rocPlotFuncs": {
         "Parameter": "rocPlotFuncs",
         "Questions": [
-          "Which ROC functions",
-          "Which ROC plot functions"
+          "Which ROC plot functions",
+          "Which ROC functions"
         ],
         "Threshold": 0.35e0,
         "TypePattern": "{_String..}"
@@ -159,8 +161,8 @@
       "splitRatio": {
         "Parameter": "splitRatio",
         "Questions": [
+          "What is training vs testing data ratio",
           "Which split ratio to use",
-          "Training vs testing data  ratio",
           "What is the split ratio"
         ],
         "Threshold": 0.75e0,
@@ -213,9 +215,9 @@
         ],
         "Parameter": "method",
         "Questions": [
+          "Which dimension reduction method",
           "Which topic extraction method",
-          "Which method",
-          "Which dimension reduction method"
+          "Which method"
         ],
         "Threshold": 0.5e0,
         "TypePattern": "_String"
@@ -243,9 +245,9 @@
       "statThesaurusWords": {
         "Parameter": "statThesaurusWords",
         "Questions": [
-          "Thesaurus words",
+          "Which words to use to make statistical thesaurus with",
           "Thesaurus words to show",
-          "Which words to use for statistical thesaurus"
+          "Thesaurus words"
         ],
         "Threshold": 0.15e0,
         "TypePattern": "{_String..}"
@@ -269,8 +271,8 @@
       "textData": {
         "Parameter": "textData",
         "Questions": [
+          "Which collection of texts to use",
           "Which text corpus",
-          "Which collection of texts",
           "Which dataset to use"
         ],
         "Threshold": 0.35e0,
@@ -343,15 +345,15 @@
         ],
         "Parameter": "lang",
         "Questions": [
-          "What computer language",
-          "What programming language",
-          "Which language to use",
-          "What language",
-          "Which computer language to use",
+          "Which programming language to use",
           "Which programming language",
-          "Which language",
+          "What programming language",
+          "What computer language",
+          "Which language to use",
+          "Which computer language to use",
           "Which computer language",
-          "Which programming language to use"
+          "What language",
+          "Which language"
         ],
         "Threshold": 0.56e0,
         "TypePattern": "_String"
@@ -365,13 +367,13 @@
         ],
         "Parameter": "packages",
         "Questions": [
+          "Which packages to use",
+          "Which libraries to use",
+          "What packages to use",
           "Which libraries",
           "Which packages",
           "Which packages to load",
-          "Which packages to use",
-          "Which libraries to use",
-          "What packages",
-          "What packages to use"
+          "What packages"
         ],
         "Threshold": 0.56e0,
         "TypePattern": "_String"
