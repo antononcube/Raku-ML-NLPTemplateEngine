@@ -27,8 +27,8 @@
       },
       "Who is it from": {
         "Parameter": "from",
-        "Threshold": 0.35,
         "TypePattern": "{_String..}",
+        "Threshold": 0.35,
         "ContextWordsToRemove": "{\"from\", \"email\", \"mail\", \"send\", \"it\", \"recipient\", \"addressee\", \"address\"}"
       },
       "Who is the receiver": {
