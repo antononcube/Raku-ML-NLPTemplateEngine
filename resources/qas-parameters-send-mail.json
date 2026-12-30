@@ -34,8 +34,8 @@
         "ContextWordsToRemove": "{\"content\", \"body\"}",
         "Parameter": "body",
         "Questions": [
-          "What it the content",
-          "What it the body"
+          "What is the email body",
+          "What is email's content"
         ],
         "Threshold": 0.35e0,
         "TypePattern": "_String"
@@ -54,7 +54,7 @@
         "ContextWordsToRemove": "{\"subject\", \"title\"}",
         "Parameter": "subject",
         "Questions": [
-          "What subject",
+          "What is the email subject",
           "What it the title"
         ],
         "Threshold": 0.4e0,
@@ -64,10 +64,10 @@
         "ContextWordsToRemove": "{\"to\", \"email\", \"mail\", \"send\", \"it\", \"recipient\", \"addressee\", \"address\"}",
         "Parameter": "to",
         "Questions": [
-          "Who is the receiver",
+          "Who to send the email to",
           "Who to send it to",
           "Which email address",
-          "Who to send the email to"
+          "Who is the receiver"
         ],
         "Threshold": 0.35e0,
         "TypePattern": "{_String..}"
