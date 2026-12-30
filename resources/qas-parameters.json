@@ -308,6 +308,13 @@
     }
   },
   "NeuralNetworkCreation": {
+    "Defaults": {
+      "All": {
+        "Language": "WL",
+        "Packages": "None"
+      }
+    },
+    "Parameters": { },
     "Shortcuts": {
       "All": {
         "NeuralNetworkCreation": "NeuralNetworkCreation"
