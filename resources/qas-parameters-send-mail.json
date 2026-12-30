@@ -1,78 +1,5 @@
 {
   "SendMail": {
-    "Parameters": {
-      "apiKey": {
-        "ContextWordsToRemove": "{\"api\", \"key\"}",
-        "Parameter": "apiKey",
-        "Questions": [
-          "Which api key"
-        ],
-        "Threshold": 0.45,
-        "TypePattern": "{_String..}"
-      },
-      "attachedFiles": {
-        "ContextWordsToRemove": "{\"content\", \"body\"}",
-        "Parameter": "attachedFiles",
-        "Questions": [
-          "Which files to attach"
-        ],
-        "Threshold": 0.35,
-        "TypePattern": "{_String..}"
-      },
-      "body": {
-        "ContextWordsToRemove": "{\"content\", \"body\"}",
-        "Parameter": "body",
-        "Questions": [
-          "What it the content",
-          "What it the body"
-        ],
-        "Threshold": 0.35,
-        "TypePattern": "_String"
-      },
-      "from": {
-        "ContextWordsToRemove": "{\"from\", \"email\", \"mail\", \"send\", \"it\", \"recipient\", \"addressee\", \"address\"}",
-        "Parameter": "from",
-        "Questions": [
-          "Who is it from",
-          "Who the email is from"
-        ],
-        "Threshold": 0.35,
-        "TypePattern": "{_String..}"
-      },
-      "subject": {
-        "ContextWordsToRemove": "{\"subject\", \"title\"}",
-        "Parameter": "subject",
-        "Questions": [
-          "What subject",
-          "What it the title"
-        ],
-        "Threshold": 0.4,
-        "TypePattern": "_String"
-      },
-      "to": {
-        "ContextWordsToRemove": "{\"to\", \"email\", \"mail\", \"send\", \"it\", \"recipient\", \"addressee\", \"address\"}",
-        "Parameter": "to",
-        "Questions": [
-          "Who is the receiver",
-          "Who to send it to",
-          "Which email address",
-          "Who to send the email to"
-        ],
-        "Threshold": 0.35,
-        "TypePattern": "{_String..}"
-      }
-    },
-    "Templates": {
-      "AutoHotKey": {
-        "Template": "!^m::\ntoWho := `from`\nccWho := `to`\nsubject := \"`subject`\"\nbody := \"`body`\"\nRun outlook.exe\nWinWait, Inbox\nSleep 1000\nSend {Ctrl down}{Shift down}m{Ctrl up}{Shift up}\nSend %toWho%{Esc}\nSend {Tab}\nSend %ccWho%{Esc}\nSend {Tab}\nSend %subject%\nSend {Tab}\nSend %body%\nSleep 1000\nMsgBox,4,,Would You Like To Send This Email??\nIfMsgBox Yes\n                Send {Alt down}s{Alt up}\nreturn"
-      },
-      "RakuSendGrid": {
-        "Template": "\nmy $sendgrid = Email::SendGrid.new(api-key => `apiKey`);\n$sendgrid.send-mail:\n        from => address(`from`, 'Sender name'),\n        to => address(`to`, 'Recipient name'),\n        subject => '`subject`',\n        content => {\n            'text/plain' => '`body`',\n            'text/html' => '<strong>`bodyHTML`</strong>'\n        };\nCATCH {\n    default {\n        note await .response.body;\n    }\n}"
-      },
-      "WL": {
-        "Template": "SendMail[<|\"To\"->`to`,\"Subject\"->\"`subject`\",\"Body\"->`body`,\"AttachedFiles\"->`attachedFiles`|>]"
-      }
-    },
     "Defaults": {
       "All": {
         "apiKey": "Automatic",
@@ -84,10 +11,83 @@
         "to": "None"
       }
     },
+    "Parameters": {
+      "apiKey": {
+        "ContextWordsToRemove": "{\"api\", \"key\"}",
+        "Parameter": "apiKey",
+        "Questions": [
+          "Which api key"
+        ],
+        "Threshold": 0.45e0,
+        "TypePattern": "{_String..}"
+      },
+      "attachedFiles": {
+        "ContextWordsToRemove": "{\"content\", \"body\"}",
+        "Parameter": "attachedFiles",
+        "Questions": [
+          "Which files to attach"
+        ],
+        "Threshold": 0.35e0,
+        "TypePattern": "{_String..}"
+      },
+      "body": {
+        "ContextWordsToRemove": "{\"content\", \"body\"}",
+        "Parameter": "body",
+        "Questions": [
+          "What it the content",
+          "What it the body"
+        ],
+        "Threshold": 0.35e0,
+        "TypePattern": "_String"
+      },
+      "from": {
+        "ContextWordsToRemove": "{\"from\", \"email\", \"mail\", \"send\", \"it\", \"recipient\", \"addressee\", \"address\"}",
+        "Parameter": "from",
+        "Questions": [
+          "Who is it from",
+          "Who the email is from"
+        ],
+        "Threshold": 0.35e0,
+        "TypePattern": "{_String..}"
+      },
+      "subject": {
+        "ContextWordsToRemove": "{\"subject\", \"title\"}",
+        "Parameter": "subject",
+        "Questions": [
+          "What subject",
+          "What it the title"
+        ],
+        "Threshold": 0.4e0,
+        "TypePattern": "_String"
+      },
+      "to": {
+        "ContextWordsToRemove": "{\"to\", \"email\", \"mail\", \"send\", \"it\", \"recipient\", \"addressee\", \"address\"}",
+        "Parameter": "to",
+        "Questions": [
+          "Who is the receiver",
+          "Who to send it to",
+          "Which email address",
+          "Who to send the email to"
+        ],
+        "Threshold": 0.35e0,
+        "TypePattern": "{_String..}"
+      }
+    },
     "Shortcuts": {
       "All": {
         "Emailing": "SendMail",
         "SendMail": "SendMail"
+      }
+    },
+    "Templates": {
+      "AutoHotKey": {
+        "Template": "!^m::\ntoWho := `from`\nccWho := `to`\nsubject := \"`subject`\"\nbody := \"`body`\"\nRun outlook.exe\nWinWait, Inbox\nSleep 1000\nSend {Ctrl down}{Shift down}m{Ctrl up}{Shift up}\nSend %toWho%{Esc}\nSend {Tab}\nSend %ccWho%{Esc}\nSend {Tab}\nSend %subject%\nSend {Tab}\nSend %body%\nSleep 1000\nMsgBox,4,,Would You Like To Send This Email??\nIfMsgBox Yes\n                Send {Alt down}s{Alt up}\nreturn"
+      },
+      "RakuSendGrid": {
+        "Template": "\nmy $sendgrid = Email::SendGrid.new(api-key => `apiKey`);\n$sendgrid.send-mail:\n        from => address(`from`, 'Sender name'),\n        to => address(`to`, 'Recipient name'),\n        subject => '`subject`',\n        content => {\n            'text/plain' => '`body`',\n            'text/html' => '<strong>`bodyHTML`</strong>'\n        };\nCATCH {\n    default {\n        note await .response.body;\n    }\n}"
+      },
+      "WL": {
+        "Template": "SendMail[<|\"To\"->`to`,\"Subject\"->\"`subject`\",\"Body\"->`body`,\"AttachedFiles\"->`attachedFiles`|>]"
       }
     }
   }
