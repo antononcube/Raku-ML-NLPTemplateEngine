@@ -1,0 +1,42 @@
+#!/usr/bin/env raku
+use v6.d;
+
+use ML::NLPTemplateEngine::Ingestion;
+use JSON::Fast;
+
+use Test;
+
+plan *;
+
+# 1
+isa-ok ConvertJSONData(Whatever), Map:D;
+
+# 2
+my $json-spec = q:to/END/;
+{
+  "NeuralNetworkCreation": {
+    "Defaults": [],
+    "Parameters": [],
+    "Shortcuts": {
+      "All": {
+        "NeuralNetworkCreation": "NeuralNetworkCreation"
+      }
+    },
+    "Templates": {
+      "Python": {
+        "Template": "\"Not implemented\""
+      },
+      "R": {
+        "Template": "\"Not implemented\""
+      },
+      "WL": {
+        "Template": "\"Not implemented\""
+      }
+    }
+  }
+}
+END
+my $spec = from-json($json-spec);
+isa-ok ConvertJSONData($spec), Map:D;
+
+done-testing;
