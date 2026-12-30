@@ -1,247 +1,77 @@
 {
-  "QRMon": {
+  "ClCon": {
     "Defaults": {
       "All": {
-        "knots": "12",
-        "probs": "{0.25, 0.5, 0.75}",
-        "rescaleTimeAxisQ": "False",
-        "dateListPlotQ": "False",
-        "intOrder": "3",
-        "dataset": "None",
-        "rescaleValueAxisQ": "False",
-        "relativeErrorsQ": "False"
+        "data": "None",
+        "measurementFuncs": ["Accuracy", "Precision", "Recall"],
+        "method": "LogisticRegression",
+        "rocPlotFuncs": ["FPR", "TPR"],
+        "splitRatio": 0.75
       }
     },
-    "Questions": {
-      "Date list plot": {
-        "Threshold": "0.75",
-        "Parameter": "dateListPlotQ",
-        "TypePattern": "_?BooleanQ",
-        "TrueValues": "{\"true\", \"yes\", \"datelist\", \"date list\", \"datelist plot\", \"use date list plot\"}"
+    "Parameters": {
+      "data": {
+        "ContextWordsToRemove": [
+          "dataset",
+          "data"
+        ],
+        "Parameter": "data",
+        "Questions": [
+          "Using which dataset",
+          "Which dataset to use",
+          "Which data",
+          "For which dataset",
+          "Which data to use",
+          "For which data",
+          "Over which dataset"
+        ],
+        "Threshold": 0.35e0,
+        "TypePattern": "_String"
       },
-      "Which axes to rescale": {
-        "Threshold": "0.75",
-        "Parameter": "{\"rescaleTimeAxisQ\", \"rescaleValueAxisQ\"}",
+      "measurementFuncs": {
+        "ContextWordsToRemove": [
+          "measurements",
+          "ROC functions",
+          "classifier"
+        ],
+        "Parameter": "measurementFuncs",
+        "Questions": [
+          "Which measurements",
+          "Which evaluation metrics",
+          "Classifier measurements"
+        ],
+        "Threshold": 0.35e0,
         "TypePattern": "{_String..}"
       },
-      "Which time series to use": {
-        "TypePattern": "_String",
-        "Threshold": "0.4",
-        "Parameter": "dataset",
-        "ContextWordsToRemove": "{\"time series\"}"
-      },
-      "Which probabilities": {
-        "Parameter": "probs",
-        "Threshold": "0.7",
-        "ContextWordsToRemove": "{\"probabilities\"}",
-        "TypePattern": "{_?NumericQ..}"
-      },
-      "How many knots": {
-        "TypePattern": "_Integer",
-        "ContextWordsToRemove": "{\"knots\"}",
-        "Threshold": "0.6",
-        "Parameter": "knots"
-      },
-      "Relative errors plot": {
-        "TypePattern": "_?BooleanQ",
-        "Threshold": "0.75",
-        "Parameter": "relativeErrorsQ"
-      },
-      "What kind of plot": {
-        "Parameter": "dateListPlotQ",
-        "TrueValues": "{\"true\", \"yes\", \"datelist\", \"date list\", \"datelist plot\", \"use date list plot\"}",
-        "Threshold": "0.75",
-        "TypePattern": "_?BooleanQ"
-      },
-      "Which regression quantiles": {
-        "Parameter": "probs",
-        "ContextWordsToRemove": "{\"regression quantiles\"}",
-        "TypePattern": "{_?NumericQ..}",
-        "Threshold": "0.6"
-      },
-      "Which dataset to use": {
-        "TypePattern": "_String",
-        "ContextWordsToRemove": "{\"dataset\", \"data\"}",
-        "Threshold": "0.4",
-        "Parameter": "dataset"
-      },
-      "Data summary": {
-        "Threshold": "0.75",
-        "Parameter": "dataSummaryQ",
-        "TypePattern": "_?BooleanQ"
-      },
-      "Which data to use": {
-        "Parameter": "dataset",
-        "Threshold": "0.4",
-        "TypePattern": "_String",
-        "ContextWordsToRemove": "{\"data\", \"dataset\"}"
-      },
-      "What is the interpolation order": {
-        "TypePattern": "_Integer",
-        "Parameter": "intOrder",
-        "Threshold": "0.75"
-      },
-      "Over what": {
-        "Threshold": "0.35",
-        "TypePattern": "_String",
-        "Parameter": "dataset",
-        "ContextWordsToRemove": "{\"dataset\", \"data\"}"
-      },
-      "Absolute errors plot": {
-        "TypePattern": "_?BooleanQ",
-        "Parameter": "absoluteErrorsQ",
-        "Threshold": "0.75"
-      },
-      "Over which": {
-        "Parameter": "dataset",
-        "Threshold": "0.35",
-        "ContextWordsToRemove": "{\"dataset\", \"data\"}",
-        "TypePattern": "_String"
-      }
-    },
-    "Templates": {
-      "Python": {
-        "Template": "\nqrObj = (Regressionizer($*dataset)\n.echo_data_summary()\n.quantile_regression(knots = $*knots, probs = $*probs, order = $*intOrder)\n.plot(date_plot = $*dateListPlotQ)\n.error_plots(relative_errors = $*relativeErrorsQ, date_plot = $*dateListPlotQ))"
-      },
-      "WL": {
-        "Template": "qrObj=\nQRMonUnit[$*dataset]⟹\nQRMonEchoDataSummary[]⟹\nQRMonQuantileRegression[$*knots, $*probs, InterpolationOrder->$*intOrder]⟹\nQRMonPlot[\"DateListPlot\"->$*dateListPlotQ,PlotTheme->\"Detailed\"]⟹\nQRMonErrorPlots[\"RelativeErrors\"->$*relativeErrorsQ,\"DateListPlot\"->$*dateListPlotQ,PlotTheme->\"Detailed\"];"
-      },
-      "R": {
-        "Template": "qrObj <-\nQRMonUnit($*dataset) %>%\nQRMonEchoDataSummary() %>%\nQRMonQuantileRegression(df = $*knots, probabilities = $*probs, degree = $*intOrder) %>%\nQRMonPlot(datePlotQ = $*dateListPlotQ ) %>%\nQRMonErrorsPlot(relativeErrors = $*relativeErrorsQ, datePlotQ = $*dateListPlotQ)"
-      }
-    },
-    "Shortcuts": {
-      "All": {
-        "QRMon": "QRMon"
-      }
-    }
-  },
-  "ClCon": {
-    "Templates": {
-      "WL": {
-        "Template": "clObj=\nClConUnit[$*data]⟹\nClConSplitData[$*splitRatio]⟹\nClConEchoDataSummary⟹\nClConMakeClassifier[\"$*method\"]⟹\nClConClassifierMeasurements[$*measurementFuncs]⟹\nClConEchoValue⟹\nClConROCPlot[$*rocPlotFuncs];"
-      },
-      "Python": {
-        "Template": "\"Not implemented\""
-      },
-      "R": {
-        "Template": "\"Not implemented\""
-      }
-    },
-    "Defaults": {
-      "All": {
-        "measurementFuncs": "{\"Accuracy\", \"Precision\", \"Recall\"}",
-        "data": "None",
-        "method": "LogisticRegression",
-        "splitRatio": "0.75",
-        "rocPlotFuncs": "{\"FPR\", \"TPR\"}"
-      }
-    },
-    "Questions": {
-      "Which evaluation metrics": {
-        "Parameter": "measurementFuncs",
-        "TypePattern": "{_String..}",
-        "Threshold": "0.35",
-        "ContextWordsToRemove": "{\"measurements\", \"ROC functions\", \"classifier\"}"
-      },
-      "Training vs testing data  ratio": {
-        "TypePattern": "_?NumericQ",
-        "Parameter": "splitRatio",
-        "Threshold": "0.75"
-      },
-      "Over which dataset": {
-        "Threshold": "0.35",
-        "ContextWordsToRemove": "{\"dataset\", \"data\"}",
-        "TypePattern": "_String",
-        "Parameter": "data"
-      },
-      "Which dataset to use": {
-        "ContextWordsToRemove": "{\"dataset\", \"data\"}",
-        "Threshold": "0.35",
-        "Parameter": "data",
-        "TypePattern": "_String"
-      },
-      "Which ROC plot functions": {
-        "Threshold": "0.35",
-        "TypePattern": "{_String..}",
-        "Parameter": "rocPlotFuncs"
-      },
-      "Which data": {
-        "ContextWordsToRemove": "{\"dataset\", \"data\"}",
-        "Parameter": "data",
-        "TypePattern": "_String",
-        "Threshold": "0.35"
-      },
-      "How to classify": {
+      "method": {
         "Parameter": "method",
-        "Threshold": "0.66",
+        "Questions": [
+          "Which classifier method",
+          "How to classify",
+          "What kind of classifier",
+          "Which classifier algorithm"
+        ],
+        "Threshold": 0.66e0,
         "TypePattern": "_String"
       },
-      "What is the split ratio": {
-        "Threshold": "0.75",
-        "TypePattern": "_?NumericQ",
-        "Parameter": "splitRatio"
-      },
-      "Using which dataset": {
-        "Parameter": "data",
-        "Threshold": "0.35",
-        "ContextWordsToRemove": "{\"dataset\", \"data\"}",
-        "TypePattern": "_String"
-      },
-      "Classifier measurements": {
-        "TypePattern": "{_String..}",
-        "Threshold": "0.35",
-        "ContextWordsToRemove": "{\"measurements\", \"ROC functions\", \"classifier\"}",
-        "Parameter": "measurementFuncs"
-      },
-      "Which ROC functions": {
-        "TypePattern": "{_String..}",
+      "rocPlotFuncs": {
         "Parameter": "rocPlotFuncs",
-        "Threshold": "0.35"
+        "Questions": [
+          "Which ROC plot functions",
+          "Which ROC functions"
+        ],
+        "Threshold": 0.35e0,
+        "TypePattern": "{_String..}"
       },
-      "Which split ratio to use": {
+      "splitRatio": {
         "Parameter": "splitRatio",
-        "TypePattern": "_?NumericQ",
-        "Threshold": "0.75"
-      },
-      "What kind of classifier": {
-        "Threshold": "0.66",
-        "Parameter": "method",
-        "TypePattern": "_String"
-      },
-      "For which data": {
-        "Parameter": "data",
-        "Threshold": "0.35",
-        "TypePattern": "_String",
-        "ContextWordsToRemove": "{\"dataset\", \"data\"}"
-      },
-      "Which classifier method": {
-        "TypePattern": "_String",
-        "Threshold": "0.66",
-        "Parameter": "method"
-      },
-      "Which classifier algorithm": {
-        "Parameter": "method",
-        "TypePattern": "_String",
-        "Threshold": "0.66"
-      },
-      "For which dataset": {
-        "Threshold": "0.35",
-        "ContextWordsToRemove": "{\"dataset\", \"data\"}",
-        "TypePattern": "_String",
-        "Parameter": "data"
-      },
-      "Which measurements": {
-        "TypePattern": "{_String..}",
-        "Threshold": "0.35",
-        "ContextWordsToRemove": "{\"measurements\", \"ROC functions\", \"classifier\"}",
-        "Parameter": "measurementFuncs"
-      },
-      "Which data to use": {
-        "ContextWordsToRemove": "{\"dataset\", \"data\"}",
-        "Parameter": "data",
-        "TypePattern": "_String",
-        "Threshold": "0.35"
+        "Questions": [
+          "Training vs testing data  ratio",
+          "What is the split ratio",
+          "Which split ratio to use"
+        ],
+        "Threshold": 0.75e0,
+        "TypePattern": "_?NumericQ"
       }
     },
     "Shortcuts": {
@@ -249,127 +79,240 @@
         "CLMon": "ClCon",
         "ClCon": "ClCon"
       }
+    },
+    "Templates": {
+      "Python": {
+        "Template": "\"Not implemented\""
+      },
+      "R": {
+        "Template": "\"Not implemented\""
+      },
+      "WL": {
+        "Template": "clObj=\nClConUnit[$*data]⟹\nClConSplitData[$*splitRatio]⟹\nClConEchoDataSummary⟹\nClConMakeClassifier[\"$*method\"]⟹\nClConClassifierMeasurements[$*measurementFuncs]⟹\nClConEchoValue⟹\nClConROCPlot[$*rocPlotFuncs];"
+      }
     }
   },
-  "QuantileRegression": {
-    "Questions": {
-      "Relative errors plot": {
-        "TypePattern": "_?BooleanQ",
-        "Threshold": "0.75",
-        "Parameter": "relativeErrorsQ"
-      },
-      "Absolute errors plot": {
-        "Threshold": "0.75",
-        "TypePattern": "_?BooleanQ",
-        "Parameter": "absoluteErrorsQ"
-      },
-      "Over what": {
-        "TypePattern": "_String",
-        "Threshold": "0.35",
-        "ContextWordsToRemove": "{\"dataset\", \"data\"}",
-        "Parameter": "dataset"
-      },
-      "Which dataset to use": {
-        "Parameter": "dataset",
-        "ContextWordsToRemove": "{\"dataset\", \"data\"}",
-        "Threshold": "0.4",
-        "TypePattern": "_String"
-      },
-      "How many knots": {
-        "Parameter": "knots",
-        "ContextWordsToRemove": "{\"knots\"}",
-        "Threshold": "0.6",
-        "TypePattern": "_Integer"
-      },
-      "Which time series to use": {
-        "TypePattern": "_String",
-        "Parameter": "dataset",
-        "ContextWordsToRemove": "{\"time series\"}",
-        "Threshold": "0.4"
-      },
-      "What is the interpolation order": {
-        "Threshold": "0.75",
-        "Parameter": "intOrder",
-        "TypePattern": "_Integer"
-      },
-      "What kind of plot": {
-        "Threshold": "0.75",
-        "TrueValues": "{\"true\", \"yes\", \"datelist\", \"date list\", \"datelist plot\", \"use date list plot\"}",
-        "Parameter": "dateListPlotQ",
-        "TypePattern": "_?BooleanQ"
-      },
-      "Which regression quantiles": {
-        "Parameter": "probs",
-        "TypePattern": "{_?NumericQ..}",
-        "Threshold": "0.6",
-        "ContextWordsToRemove": "{\"regression quantiles\"}"
-      },
-      "Which probabilities": {
-        "Parameter": "probs",
-        "ContextWordsToRemove": "{\"probabilities\"}",
-        "TypePattern": "{_?NumericQ..}",
-        "Threshold": "0.7"
-      },
-      "Date list plot": {
-        "Parameter": "dateListPlotQ",
-        "TypePattern": "_?BooleanQ",
-        "Threshold": "0.75",
-        "TrueValues": "{\"true\", \"yes\", \"datelist\", \"date list\", \"datelist plot\", \"use date list plot\"}"
-      },
-      "Data summary": {
-        "Threshold": "0.75",
-        "TypePattern": "_?BooleanQ",
-        "Parameter": "dataSummaryQ"
-      },
-      "Which data to use": {
-        "ContextWordsToRemove": "{\"data\", \"dataset\"}",
-        "Threshold": "0.4",
-        "Parameter": "dataset",
-        "TypePattern": "_String"
-      },
-      "Which axes to rescale": {
-        "TypePattern": "{_String..}",
-        "Threshold": "0.75",
-        "Parameter": "{\"rescaleTimeAxisQ\", \"rescaleValueAxisQ\"}"
-      },
-      "Over which": {
-        "Threshold": "0.35",
-        "Parameter": "dataset",
-        "ContextWordsToRemove": "{\"dataset\", \"data\"}",
-        "TypePattern": "_String"
-      }
-    },
+  "Classification": {
     "Defaults": {
       "All": {
-        "intOrder": "3",
-        "knots": "12",
-        "probs": "{0.25, 0.5, 0.75}",
-        "relativeErrorsQ": "False",
-        "dateListPlotQ": "False",
-        "rescaleValueAxisQ": "False",
-        "dataset": "None",
-        "rescaleTimeAxisQ": "False"
+        "data": "None",
+        "measurementFuncs": ["Accuracy", "Precision", "Recall"],
+        "method": "LogisticRegression",
+        "rocPlotFuncs": ["FPR", "TPR"],
+        "splitRatio": 0.75
+      }
+    },
+    "Parameters": {
+      "data": {
+        "ContextWordsToRemove": [
+          "dataset",
+          "data"
+        ],
+        "Parameter": "data",
+        "Questions": [
+          "Which data to use",
+          "Which dataset to use",
+          "Using which dataset",
+          "For which data",
+          "Over which dataset",
+          "For which dataset",
+          "Which data"
+        ],
+        "Threshold": 0.35e0,
+        "TypePattern": "_String"
+      },
+      "measurementFuncs": {
+        "ContextWordsToRemove": [
+          "measurements",
+          "ROC functions",
+          "classifier"
+        ],
+        "Parameter": "measurementFuncs",
+        "Questions": [
+          "Which evaluation metrics",
+          "Classifier measurements",
+          "Which measurements"
+        ],
+        "Threshold": 0.35e0,
+        "TypePattern": "{_String..}"
+      },
+      "method": {
+        "Parameter": "method",
+        "Questions": [
+          "Which classifier method",
+          "How to classify",
+          "Which classifier algorithm",
+          "What kind of classifier"
+        ],
+        "Threshold": 0.66e0,
+        "TypePattern": "_String"
+      },
+      "rocPlotFuncs": {
+        "Parameter": "rocPlotFuncs",
+        "Questions": [
+          "Which ROC functions",
+          "Which ROC plot functions"
+        ],
+        "Threshold": 0.35e0,
+        "TypePattern": "{_String..}"
+      },
+      "splitRatio": {
+        "Parameter": "splitRatio",
+        "Questions": [
+          "Which split ratio to use",
+          "Training vs testing data  ratio",
+          "What is the split ratio"
+        ],
+        "Threshold": 0.75e0,
+        "TypePattern": "_?NumericQ"
       }
     },
     "Shortcuts": {
       "All": {
-        "QR": "QuantileRegression",
-        "QuantileRegression": "QuantileRegression"
+        "Classification": "Classification",
+        "Classify": "Classification"
       }
     },
     "Templates": {
+      "Python": {
+        "Template": "\"Not implemented\""
+      },
       "R": {
         "Template": "\"Not implemented\""
       },
+      "WL": {
+        "Template": "Module[{clData,clDataTraining,clDataTesting,clObj,clCMObj,clMeasurements},\nclData = ClConToNormalClassifierData[$*data];\n{clDataTraining, clDataTesting} = TakeDrop[clData, Floor[$*splitRatio * Length[clData]]];\nclObj = Classify[clDataTraining, Method -> \"$*method\"];\nclCMObj = ClassifierMeasurements[clObj, clDataTesting];\nEcho[ clCMObj[{\"Accuracy\", \"Precision\", \"Recall\"}], \"measurements:\"];\nclMeasurements = Intersection[clCMObj[\"Properties\"], $*measurementFuncs];\nIf[ Length[clMeasurements] > 0, Echo[ clCMObj[clMeasurements], ToString[clMeasurements] <> \":\"]];\nEcho[ clCMObj[\"ConfusionMatrixPlot\"], \"confusion matrix:\"];\n]"
+      }
+    }
+  },
+  "LatentSemanticAnalysis": {
+    "Defaults": {
+      "All": {
+        "globalWeightFunction": "IDF",
+        "localWeightFunction": "None",
+        "maxSteps": 16,
+        "method": "SVD",
+        "minNumberOfDocumentsPerTerm": 20,
+        "normalizerFunction": "Cosine",
+        "numberOfTopics": 40,
+        "removeStopWordsQ": true,
+        "showTopicsTableQ": true,
+        "statThesaurusWords": "None",
+        "stemmingRules": "Automatic",
+        "stopWords": "Automatic",
+        "textData": "None",
+        "thesaurusWords": "None",
+        "topicsTableNumberOfTerms": 10
+      }
+    },
+    "Parameters": {
+      "method": {
+        "ContextWordsToRemove": [
+          "method",
+          "algorithm"
+        ],
+        "Parameter": "method",
+        "Questions": [
+          "Which topic extraction method",
+          "Which method",
+          "Which dimension reduction method"
+        ],
+        "Threshold": 0.5e0,
+        "TypePattern": "_String"
+      },
+      "numberOfTopics": {
+        "ContextWordsToRemove": [
+          "topics"
+        ],
+        "Parameter": "numberOfTopics",
+        "Questions": [
+          "How many topics",
+          "How many topics to extract"
+        ],
+        "Threshold": 0.45e0,
+        "TypePattern": "_Integer"
+      },
+      "showTopicsTableQ": {
+        "Parameter": "showTopicsTableQ",
+        "Questions": [
+          "Show topics table"
+        ],
+        "Threshold": 0.75e0,
+        "TypePattern": "_?BooleanQ"
+      },
+      "statThesaurusWords": {
+        "Parameter": "statThesaurusWords",
+        "Questions": [
+          "Thesaurus words",
+          "Thesaurus words to show",
+          "Which words to use for statistical thesaurus"
+        ],
+        "Threshold": 0.15e0,
+        "TypePattern": "{_String..}"
+      },
+      "stemmingRules": {
+        "Parameter": "stemmingRules",
+        "Questions": [
+          "Apply stemming"
+        ],
+        "Threshold": 0.75e0,
+        "TypePattern": "_?BooleanQ"
+      },
+      "stopWords": {
+        "Parameter": "stopWords",
+        "Questions": [
+          "Delete stop words"
+        ],
+        "Threshold": 0.75e0,
+        "TypePattern": "_?BooleanQ"
+      },
+      "textData": {
+        "Parameter": "textData",
+        "Questions": [
+          "Which text corpus",
+          "Which collection of texts",
+          "Which dataset to use"
+        ],
+        "Threshold": 0.35e0,
+        "TypePattern": "_String"
+      },
+      "topicsTableNumberOfTerms": {
+        "Parameter": "topicsTableNumberOfTerms",
+        "Questions": [
+          "Number of terms in the topics table"
+        ],
+        "Threshold": 0.75e0,
+        "TypePattern": "_?IntegerQ"
+      }
+    },
+    "Shortcuts": {
+      "All": {
+        "LSA": "LatentSemanticAnalysis",
+        "LSAMon": "LatentSemanticAnalysis",
+        "LatentSemanticAnalysis": "LatentSemanticAnalysis"
+      }
+    },
+    "Templates": {
       "Python": {
-        "Template": "\"Not implemented (use QRMon)\""
+        "Template": "lsaObj = (LatentSemanticAnalyzer()\n.make_document_term_matrix(docs=$*textData,\n                           stop_words=$*stopWords,\n                           stemming_rules=$*stemmingRules,\n                           min_length=3)\n.apply_term_weight_functions(global_weight_func=\"$*globalWeightFunction\",\n\t\t\t\t\t\t   local_weight_func=\"$*localWeightFunction\",\n\t\t\t\t\t\t   normalizer_func=\"$*normalizerFunction\")\n.extract_topics(number_of_topics=$*numberOfTopics, min_number_of_documents_per_term=$*minNumberOfDocumentsPerTerm, method=\"$*method\", max_steps = $*maxSteps)\n.echo_topics_interpretation(number_of_terms=$*topicsTableNumberOfTerms, wide_form=True)\n.echo_statistical_thesaurus(terms=stemmerObj.stemWords($*statThesaurusWords),\n\t\t\t\t\t\t  wide_form=True,\n\t\t\t\t\t\t  number_of_nearest_neighbors=12,\n\t\t\t\t\t\t  method=\"cosine\",\n\t\t\t\t\t\t  echo_function=lambda x: print(x.to_string())))"
+      },
+      "R": {
+        "Template": "lsaObj <-\nLSAMonUnit($*textData) %>%\nLSAMonMakeDocumentTermMatrix(stemWordsQ = $*stemmingRules, stopWords = $*stopWords) %>%\nLSAMonEchoDocumentTermMatrixStatistics(logBase = 10) %>%\nLSAMonApplyTermWeightFunctions(globalWeightFunction = \"$*globalWeightFunction\", localWeightFunction = \"$*localWeightFunction\", normalizerFunction = \"$*normalizerFunction\") %>%\nLSAMonExtractTopics(numberOfTopics = $*numberOfTopics, method = \"$*method\", maxSteps = $*maxSteps, minNumberOfDocumentsPerTerm = $*minNumberOfDocumentsPerTerm) %>%\nLSAMonEchoTopicsTable(numberOfTerms = $*topicsTableNumberOfTerms, wideFormQ = TRUE) %>%\nLSAMonEchoStatisticalThesaurus(words = $*statThesaurusWords)"
+      },
+      "Raku": {
+        "Template": "my $lsaObj = ML::LatentSemanticAnalyzer.new\n.make-document-term-matrix(docs=>$*textData,\n                           stop-words=>$*stopWords,\n                           stemming-rules=>$*stemmingRules,\n                           min-length=>3)\n.apply-term-weight-functions(global-weight-func=>\"$*globalWeightFunction\",\n\t\t\t\t\t\t   local-weight-func=>\"$*localWeightFunction\",\n\t\t\t\t\t\t   normalizer-func=>\"$*normalizerFunction\")\n.extract-topics(number-of-topics=>$*numberOfTopics, min-number-of-documents-per-term=>$*minNumberOfDocumentsPerTerm, method=>\"$*method\", max-steps=>$*maxSteps)\n.echo-topics-interpretation(number-of-terms=>$*topicsTableNumberOfTerms, wide-form=>True)\n.echo-statistical-thesaurus(terms=>$*statThesaurusWords,\n\t\t\t\t\t\t  wide-form=>True,\n\t\t\t\t\t\t  number-of-nearest-neighbors=>12,\n\t\t\t\t\t\t  method=>\"cosine\",\n\t\t\t\t\t\t  echo-function=>&put)"
       },
       "WL": {
-        "Template": "Module[{qrData,aQRFuncs,aQRPlotData},\nqrData = $*dataset;\nqrData = N@Which[ Head[qrData] === TemporalData, QuantityMagnitude[qrData[\"Path\"]], VectorQ[qrData], Transpose[{Range@Length@qrData, qrData}], True, qrData];\nEcho[ResourceFunction[\"RecordsSummary\"][qrData],\"data summary:\"];\naQRFuncs = AssociationThread[ $*probs, ResourceFunction[\"QuantileRegression\"][qrData, $*knots, $*probs, InterpolationOrder->$*intOrder]];\naQRPlotData = Prepend[(Transpose[{qrData[[All, 1]], #1 /@ qrData[[All, 1]]}] &) /@ aQRFuncs, \"data\" -> qrData];\nEcho[ListPlot[Values[aQRPlotData], Joined -> Prepend[Table[True, Length[aQRPlotData]-1], False], PlotLegends -> Keys[aQRPlotData], PlotTheme -> \"Detailed\", FrameLabel -> {\"Regressor\", \"Value\"}, ImageSize -> Medium],\"regression quantiles:\"];\nEcho[Map[Function[{qFunc},\nDateListPlot[\nMap[{#[[1]], (qFunc[#[[1]]] - #[[2]])/#[[2]]} &, qrData], Joined -> False, PlotRange -> All, Filling -> Axis, PlotTheme -> \"Detailed\", ImageSize -> Medium]], aQRFuncs],\"errors:\"];\n]"
+        "Template": "lsaObj=\nLSAMonUnit[$*textData] ⟹\nLSAMonMakeDocumentTermMatrix[ \"StemmingRules\" -> $*stemmingRules, \"StopWords\" -> $*stopWords] ⟹\nLSAMonEchoDocumentTermMatrixStatistics[\"LogBase\" -> 10] ⟹\nLSAMonApplyTermWeightFunctions[\"GlobalWeightFunction\" -> \"$*globalWeightFunction\", \"LocalWeightFunction\" -> \"$*localWeightFunction\", \"NormalizerFunction\" -> \"$*normalizerFunction\"] ⟹\nLSAMonExtractTopics[\"NumberOfTopics\" -> $*numberOfTopics, Method -> \"$*method\", \"MaxSteps\" -> $*maxSteps, \"MinNumberOfDocumentsPerTerm\" -> $*minNumberOfDocumentsPerTerm] ⟹\nLSAMonEchoTopicsTable[\"NumberOfTerms\" -> $*topicsTableNumberOfTerms] ⟹\nLSAMonEchoStatisticalThesaurus[ \"Words\" -> $*statThesaurusWords];"
       }
     }
   },
   "NeuralNetworkCreation": {
+    "Shortcuts": {
+      "All": {
+        "NeuralNetworkCreation": "NeuralNetworkCreation"
+      }
+    },
     "Templates": {
       "Python": {
         "Template": "\"Not implemented\""
@@ -379,11 +322,6 @@
       },
       "WL": {
         "Template": "\"Not implemented\""
-      }
-    },
-    "Shortcuts": {
-      "All": {
-        "NeuralNetworkCreation": "NeuralNetworkCreation"
       }
     }
   },
@@ -394,472 +332,418 @@
         "Packages": "None"
       }
     },
-    "Questions": {
-      "Which packages": {
-        "Parameter": "packages",
-        "Threshold": "0.56",
-        "TypePattern": "_String",
-        "ContextWordsToRemove": "{\"library\", \"libraries\", \"package\", \"packages\"}"
-      },
-      "What language": {
+    "Parameters": {
+      "lang": {
+        "ContextWordsToRemove": [
+          "code",
+          "language",
+          "programming"
+        ],
         "Parameter": "lang",
-        "Threshold": "0.56",
-        "ContextWordsToRemove": "{\"code\", \"language\", \"programming\"}",
+        "Questions": [
+          "What computer language",
+          "What programming language",
+          "Which language to use",
+          "What language",
+          "Which computer language to use",
+          "Which programming language",
+          "Which language",
+          "Which computer language",
+          "Which programming language to use"
+        ],
+        "Threshold": 0.56e0,
         "TypePattern": "_String"
       },
-      "Which programming language": {
-        "TypePattern": "_String",
-        "Threshold": "0.56",
-        "Parameter": "lang",
-        "ContextWordsToRemove": "{\"code\", \"language\", \"programming\"}"
-      },
-      "Which language": {
-        "ContextWordsToRemove": "{\"code\", \"language\", \"programming\"}",
-        "Threshold": "0.56",
-        "TypePattern": "_String",
-        "Parameter": "lang"
-      },
-      "Which computer language to use": {
-        "Threshold": "0.56",
-        "ContextWordsToRemove": "{\"code\", \"language\", \"programming\"}",
-        "Parameter": "lang",
+      "packages": {
+        "ContextWordsToRemove": [
+          "library",
+          "libraries",
+          "package",
+          "packages"
+        ],
+        "Parameter": "packages",
+        "Questions": [
+          "Which libraries",
+          "Which packages",
+          "Which packages to load",
+          "Which packages to use",
+          "Which libraries to use",
+          "What packages",
+          "What packages to use"
+        ],
+        "Threshold": 0.56e0,
         "TypePattern": "_String"
-      },
-      "What packages to use": {
-        "Threshold": "0.56",
-        "Parameter": "packages",
-        "ContextWordsToRemove": "{\"library\", \"libraries\", \"package\", \"packages\"}",
-        "TypePattern": "_String"
-      },
-      "Which packages to load": {
-        "Threshold": "0.56",
-        "ContextWordsToRemove": "{\"library\", \"libraries\", \"package\", \"packages\"}",
-        "Parameter": "packages",
-        "TypePattern": "_String"
-      },
-      "Which language to use": {
-        "Parameter": "lang",
-        "TypePattern": "_String",
-        "ContextWordsToRemove": "{\"code\", \"language\", \"programming\"}",
-        "Threshold": "0.56"
-      },
-      "Which packages to use": {
-        "Threshold": "0.56",
-        "TypePattern": "_String",
-        "Parameter": "packages",
-        "ContextWordsToRemove": "{\"library\", \"libraries\", \"package\", \"packages\"}"
-      },
-      "What computer language": {
-        "ContextWordsToRemove": "{\"code\", \"language\", \"programming\"}",
-        "TypePattern": "_String",
-        "Parameter": "lang",
-        "Threshold": "0.56"
-      },
-      "Which libraries to use": {
-        "ContextWordsToRemove": "{\"library\", \"libraries\", \"package\", \"packages\"}",
-        "Threshold": "0.56",
-        "Parameter": "packages",
-        "TypePattern": "_String"
-      },
-      "Which computer language": {
-        "Threshold": "0.56",
-        "ContextWordsToRemove": "{\"code\", \"language\", \"programming\"}",
-        "TypePattern": "_String",
-        "Parameter": "lang"
-      },
-      "What programming language": {
-        "TypePattern": "_String",
-        "Threshold": "0.56",
-        "ContextWordsToRemove": "{\"code\", \"language\", \"programming\"}",
-        "Parameter": "lang"
-      },
-      "What packages": {
-        "Parameter": "packages",
-        "Threshold": "0.56",
-        "ContextWordsToRemove": "{\"library\", \"libraries\", \"package\", \"packages\"}",
-        "TypePattern": "_String"
-      },
-      "Which libraries": {
-        "TypePattern": "_String",
-        "Parameter": "packages",
-        "Threshold": "0.56",
-        "ContextWordsToRemove": "{\"library\", \"libraries\", \"package\", \"packages\"}"
-      },
-      "Which programming language to use": {
-        "TypePattern": "_String",
-        "ContextWordsToRemove": "{\"code\", \"language\", \"programming\"}",
-        "Threshold": "0.56",
-        "Parameter": "lang"
       }
     },
     "Shortcuts": {
       "All": {
-        "System": "ProgrammingEnvironment",
         "Programming": "ProgrammingEnvironment",
-        "ProgrammingEnvironment": "ProgrammingEnvironment"
+        "ProgrammingEnvironment": "ProgrammingEnvironment",
+        "System": "ProgrammingEnvironment"
       }
     }
   },
-  "Recommendations": {
-    "Questions": {
-      "How many results": {
-        "Parameter": "nrecs",
-        "Threshold": "0.35",
-        "TypePattern": "_Integer"
-      },
-      "What is the profile": {
-        "Threshold": "0.35",
-        "Parameter": "data",
-        "TypePattern": "{_String..}"
-      },
-      "What number of top recommendations": {
-        "Threshold": "0.35",
-        "Parameter": "nrecs",
-        "TypePattern": "_Integer"
-      },
-      "How many recommendations": {
-        "TypePattern": "_Integer",
-        "Parameter": "nrecs",
-        "Threshold": "0.35"
-      },
-      "Which profile to use": {
-        "Parameter": "prof",
-        "Threshold": "0.35",
-        "TypePattern": "{_String..}"
-      },
-      "Which profile": {
-        "Threshold": "0.35",
-        "Parameter": "prof",
-        "TypePattern": "{_String..}"
-      },
-      "Which data to use": {
-        "Threshold": "0.35",
-        "Parameter": "dataset",
-        "TypePattern": "_String"
-      },
-      "Which dataset to use": {
-        "TypePattern": "_String",
-        "Threshold": "0.35",
-        "Parameter": "dataset"
-      },
-      "Over which dataset": {
-        "Parameter": "dataset",
-        "TypePattern": "_String",
-        "Threshold": "0.35"
-      },
-      "Which data": {
-        "Parameter": "dataset",
-        "TypePattern": "_String",
-        "Threshold": "0.35"
-      },
-      "What number of top results": {
-        "Parameter": "nrecs",
-        "Threshold": "0.35",
-        "TypePattern": "_Integer"
-      },
-      "Over which data": {
-        "TypePattern": "_String",
-        "Parameter": "dataset",
-        "Threshold": "0.35"
-      }
-    },
+  "QRMon": {
     "Defaults": {
       "All": {
         "dataset": "None",
-        "nrecs": "12",
-        "prof": "None"
+        "dateListPlotQ": false,
+        "intOrder": 3,
+        "knots": 12,
+        "probs": [0.25, 0.5, 0.75],
+        "relativeErrorsQ": false,
+        "rescaleTimeAxisQ": false,
+        "rescaleValueAxisQ": false
       }
     },
-    "Templates": {
-      "WL": {
-        "Template": "smrObj=\nSMRMonUnit[]⟹\nSMRMonCreate[$*dataset]⟹\nSMRMonRecommendByProfile[$*prof, $*nrecs]⟹\nSMRMonJoinAcross[$*dataset]⟹\nSMRMonEchoValue[];"
+    "Parameters": {
+      "absoluteErrorsQ": {
+        "Parameter": "absoluteErrorsQ",
+        "Questions": [
+          "Absolute errors plot"
+        ],
+        "Threshold": 0.75e0,
+        "TypePattern": "_?BooleanQ"
       },
-      "Raku": {
-        "Template": "my $smrObj = ML::SparseMatrixRecommender.new\n.create-from-wide-form($*dataset, item-column-name='id', :add-tag-types-to-column-names, tag-value-separator=':')\n.apply-term-weight-functions('IDF', 'None', 'Cosine')\n.recommend-by-profile($*prof, $*nrecs, :!normalize)\n.join-across($*dataset)\n.echo-value();"
+      "dataSummaryQ": {
+        "Parameter": "dataSummaryQ",
+        "Questions": [
+          "Data summary"
+        ],
+        "Threshold": 0.75e0,
+        "TypePattern": "_?BooleanQ"
       },
-      "Python": {
-        "Template": "smrObj = (SparseMatrixRecommender()\n.create_from_wide_form(data = $*dataset, item_column_name='id', columns=None, add_tag_types_to_column_names=True, tag_value_separator=':')\n.apply_term_weight_functions(global_weight_func = 'IDF', local_weight_func = 'None', normalizer_func = 'Cosine')\n.recommend_by_profile(profile=$*prof, nrecs=$*nrecs)\n.join_across(data=$*dataset, on='id')\n.echo_value())"
+      "dataset": {
+        "ContextWordsToRemove": [
+          "dataset",
+          "data"
+        ],
+        "Parameter": "dataset",
+        "Questions": [
+          "Over which",
+          "Over what"
+        ],
+        "Threshold": 0.35e0,
+        "TypePattern": "_String"
       },
-      "R": {
-        "Template": "smrObj <-\nSMRMonUnit() %>%\nSMRMonCreate( data = $*dataset) %>%\nSMRMonRecommendByProfile( profile = $*prof, nrecs = $*nrecs) %>%\nSMRMonJoinAcross( data = $*dataset) %>%\nSMRMonEchoValue()"
+      "dateListPlotQ": {
+        "Parameter": "dateListPlotQ",
+        "Questions": [
+          "What kind of plot",
+          "Date list plot"
+        ],
+        "Threshold": 0.75e0,
+        "TrueValues": [
+          "true",
+          "yes",
+          "datelist",
+          "date list",
+          "datelist plot",
+          "use date list plot"
+        ],
+        "TypePattern": "_?BooleanQ"
+      },
+      "intOrder": {
+        "Parameter": "intOrder",
+        "Questions": [
+          "What is the interpolation order"
+        ],
+        "Threshold": 0.75e0,
+        "TypePattern": "_Integer"
+      },
+      "knots": {
+        "ContextWordsToRemove": [
+          "knots"
+        ],
+        "Parameter": "knots",
+        "Questions": [
+          "How many knots"
+        ],
+        "Threshold": 0.6e0,
+        "TypePattern": "_Integer"
+      },
+      "probs": {
+        "ContextWordsToRemove": [
+          "probabilities"
+        ],
+        "Parameter": "probs",
+        "Questions": [
+          "Which probabilities"
+        ],
+        "Threshold": 0.7e0,
+        "TypePattern": "{_?NumericQ..}"
+      },
+      "relativeErrorsQ": {
+        "Parameter": "relativeErrorsQ",
+        "Questions": [
+          "Relative errors plot"
+        ],
+        "Threshold": 0.75e0,
+        "TypePattern": "_?BooleanQ"
+      },
+      "rescaleTimeAxisQ": {
+        "Parameter": ["rescaleTimeAxisQ", "rescaleValueAxisQ"],
+        "Questions": [
+          "Which axes to rescale"
+        ],
+        "Threshold": 0.75e0,
+        "TypePattern": "{_String..}"
+      },
+      "rescaleValueAxisQ": {
+        "Parameter": ["rescaleTimeAxisQ", "rescaleValueAxisQ"],
+        "Questions": [
+          "Which axes to rescale"
+        ],
+        "Threshold": 0.75e0,
+        "TypePattern": "{_String..}"
       }
     },
     "Shortcuts": {
       "All": {
-        "Recommendations": "Recommendations",
-        "SMRMon": "Recommendations"
+        "QRMon": "QRMon"
+      }
+    },
+    "Templates": {
+      "Python": {
+        "Template": "\nqrObj = (Regressionizer($*dataset)\n.echo_data_summary()\n.quantile_regression(knots = $*knots, probs = $*probs, order = $*intOrder)\n.plot(date_plot = $*dateListPlotQ)\n.error_plots(relative_errors = $*relativeErrorsQ, date_plot = $*dateListPlotQ))"
+      },
+      "R": {
+        "Template": "qrObj <-\nQRMonUnit($*dataset) %>%\nQRMonEchoDataSummary() %>%\nQRMonQuantileRegression(df = $*knots, probabilities = $*probs, degree = $*intOrder) %>%\nQRMonPlot(datePlotQ = $*dateListPlotQ ) %>%\nQRMonErrorsPlot(relativeErrors = $*relativeErrorsQ, datePlotQ = $*dateListPlotQ)"
+      },
+      "WL": {
+        "Template": "qrObj=\nQRMonUnit[$*dataset]⟹\nQRMonEchoDataSummary[]⟹\nQRMonQuantileRegression[$*knots, $*probs, InterpolationOrder->$*intOrder]⟹\nQRMonPlot[\"DateListPlot\"->$*dateListPlotQ,PlotTheme->\"Detailed\"]⟹\nQRMonErrorPlots[\"RelativeErrors\"->$*relativeErrorsQ,\"DateListPlot\"->$*dateListPlotQ,PlotTheme->\"Detailed\"];"
       }
     }
   },
-  "Classification": {
-    "Shortcuts": {
-      "All": {
-        "Classification": "Classification",
-        "Classify": "Classification"
-      }
-    },
+  "QuantileRegression": {
     "Defaults": {
       "All": {
-        "method": "LogisticRegression",
-        "rocPlotFuncs": "{\"FPR\", \"TPR\"}",
-        "data": "None",
-        "splitRatio": "0.75",
-        "measurementFuncs": "{\"Accuracy\", \"Precision\", \"Recall\"}"
+        "dataset": "None",
+        "dateListPlotQ": false,
+        "intOrder": 3,
+        "knots": 12,
+        "probs": [0.25, 0.5, 0.75],
+        "relativeErrorsQ": false,
+        "rescaleTimeAxisQ": false,
+        "rescaleValueAxisQ": false
       }
     },
-    "Questions": {
-      "For which dataset": {
-        "Threshold": "0.35",
-        "Parameter": "data",
-        "TypePattern": "_String",
-        "ContextWordsToRemove": "{\"dataset\", \"data\"}"
+    "Parameters": {
+      "absoluteErrorsQ": {
+        "Parameter": "absoluteErrorsQ",
+        "Questions": [
+          "Absolute errors plot"
+        ],
+        "Threshold": 0.75e0,
+        "TypePattern": "_?BooleanQ"
       },
-      "Which data": {
-        "Parameter": "data",
-        "ContextWordsToRemove": "{\"dataset\", \"data\"}",
-        "TypePattern": "_String",
-        "Threshold": "0.35"
+      "dataSummaryQ": {
+        "Parameter": "dataSummaryQ",
+        "Questions": [
+          "Data summary"
+        ],
+        "Threshold": 0.75e0,
+        "TypePattern": "_?BooleanQ"
       },
-      "Which classifier algorithm": {
-        "Parameter": "method",
-        "Threshold": "0.66",
+      "dataset": {
+        "ContextWordsToRemove": [
+          "dataset",
+          "data"
+        ],
+        "Parameter": "dataset",
+        "Questions": [
+          "Which dataset to use"
+        ],
+        "Threshold": 0.4e0,
         "TypePattern": "_String"
       },
-      "Training vs testing data  ratio": {
-        "TypePattern": "_?NumericQ",
-        "Parameter": "splitRatio",
-        "Threshold": "0.75"
+      "dateListPlotQ": {
+        "Parameter": "dateListPlotQ",
+        "Questions": [
+          "What kind of plot",
+          "Date list plot"
+        ],
+        "Threshold": 0.75e0,
+        "TrueValues": [
+          "true",
+          "yes",
+          "datelist",
+          "date list",
+          "datelist plot",
+          "use date list plot"
+        ],
+        "TypePattern": "_?BooleanQ"
       },
-      "Which ROC functions": {
-        "Threshold": "0.35",
-        "Parameter": "rocPlotFuncs",
+      "intOrder": {
+        "Parameter": "intOrder",
+        "Questions": [
+          "What is the interpolation order"
+        ],
+        "Threshold": 0.75e0,
+        "TypePattern": "_Integer"
+      },
+      "knots": {
+        "ContextWordsToRemove": [
+          "knots"
+        ],
+        "Parameter": "knots",
+        "Questions": [
+          "How many knots"
+        ],
+        "Threshold": 0.6e0,
+        "TypePattern": "_Integer"
+      },
+      "probs": {
+        "ContextWordsToRemove": [
+          "probabilities"
+        ],
+        "Parameter": "probs",
+        "Questions": [
+          "Which probabilities"
+        ],
+        "Threshold": 0.7e0,
+        "TypePattern": "{_?NumericQ..}"
+      },
+      "relativeErrorsQ": {
+        "Parameter": "relativeErrorsQ",
+        "Questions": [
+          "Relative errors plot"
+        ],
+        "Threshold": 0.75e0,
+        "TypePattern": "_?BooleanQ"
+      },
+      "rescaleTimeAxisQ": {
+        "Parameter": ["rescaleTimeAxisQ", "rescaleValueAxisQ"],
+        "Questions": [
+          "Which axes to rescale"
+        ],
+        "Threshold": 0.75e0,
         "TypePattern": "{_String..}"
       },
-      "What is the split ratio": {
-        "Parameter": "splitRatio",
-        "Threshold": "0.75",
-        "TypePattern": "_?NumericQ"
-      },
-      "Which dataset to use": {
-        "ContextWordsToRemove": "{\"dataset\", \"data\"}",
-        "Parameter": "data",
-        "TypePattern": "_String",
-        "Threshold": "0.35"
-      },
-      "Which measurements": {
-        "ContextWordsToRemove": "{\"measurements\", \"ROC functions\", \"classifier\"}",
-        "Threshold": "0.35",
-        "Parameter": "measurementFuncs",
+      "rescaleValueAxisQ": {
+        "Parameter": ["rescaleTimeAxisQ", "rescaleValueAxisQ"],
+        "Questions": [
+          "Which axes to rescale"
+        ],
+        "Threshold": 0.75e0,
         "TypePattern": "{_String..}"
-      },
-      "Which split ratio to use": {
-        "Parameter": "splitRatio",
-        "Threshold": "0.75",
-        "TypePattern": "_?NumericQ"
-      },
-      "Which classifier method": {
-        "Parameter": "method",
-        "Threshold": "0.66",
-        "TypePattern": "_String"
-      },
-      "For which data": {
-        "ContextWordsToRemove": "{\"dataset\", \"data\"}",
-        "TypePattern": "_String",
-        "Threshold": "0.35",
-        "Parameter": "data"
-      },
-      "Over which dataset": {
-        "Threshold": "0.35",
-        "ContextWordsToRemove": "{\"dataset\", \"data\"}",
-        "Parameter": "data",
-        "TypePattern": "_String"
-      },
-      "Which ROC plot functions": {
-        "TypePattern": "{_String..}",
-        "Threshold": "0.35",
-        "Parameter": "rocPlotFuncs"
-      },
-      "Using which dataset": {
-        "Parameter": "data",
-        "ContextWordsToRemove": "{\"dataset\", \"data\"}",
-        "Threshold": "0.35",
-        "TypePattern": "_String"
-      },
-      "What kind of classifier": {
-        "Parameter": "method",
-        "Threshold": "0.66",
-        "TypePattern": "_String"
-      },
-      "Classifier measurements": {
-        "Threshold": "0.35",
-        "ContextWordsToRemove": "{\"measurements\", \"ROC functions\", \"classifier\"}",
-        "Parameter": "measurementFuncs",
-        "TypePattern": "{_String..}"
-      },
-      "How to classify": {
-        "Parameter": "method",
-        "Threshold": "0.66",
-        "TypePattern": "_String"
-      },
-      "Which data to use": {
-        "TypePattern": "_String",
-        "ContextWordsToRemove": "{\"dataset\", \"data\"}",
-        "Threshold": "0.35",
-        "Parameter": "data"
-      },
-      "Which evaluation metrics": {
-        "Parameter": "measurementFuncs",
-        "ContextWordsToRemove": "{\"measurements\", \"ROC functions\", \"classifier\"}",
-        "TypePattern": "{_String..}",
-        "Threshold": "0.35"
-      }
-    },
-    "Templates": {
-      "Python": {
-        "Template": "\"Not implemented\""
-      },
-      "WL": {
-        "Template": "Module[{clData,clDataTraining,clDataTesting,clObj,clCMObj,clMeasurements},\nclData = ClConToNormalClassifierData[$*data];\n{clDataTraining, clDataTesting} = TakeDrop[clData, Floor[$*splitRatio * Length[clData]]];\nclObj = Classify[clDataTraining, Method -> \"$*method\"];\nclCMObj = ClassifierMeasurements[clObj, clDataTesting];\nEcho[ clCMObj[{\"Accuracy\", \"Precision\", \"Recall\"}], \"measurements:\"];\nclMeasurements = Intersection[clCMObj[\"Properties\"], $*measurementFuncs];\nIf[ Length[clMeasurements] > 0, Echo[ clCMObj[clMeasurements], ToString[clMeasurements] <> \":\"]];\nEcho[ clCMObj[\"ConfusionMatrixPlot\"], \"confusion matrix:\"];\n]"
-      },
-      "R": {
-        "Template": "\"Not implemented\""
-      }
-    }
-  },
-  "LatentSemanticAnalysis": {
-    "Templates": {
-      "WL": {
-        "Template": "lsaObj=\nLSAMonUnit[$*textData] ⟹\nLSAMonMakeDocumentTermMatrix[ \"StemmingRules\" -> $*stemmingRules, \"StopWords\" -> $*stopWords] ⟹\nLSAMonEchoDocumentTermMatrixStatistics[\"LogBase\" -> 10] ⟹\nLSAMonApplyTermWeightFunctions[\"GlobalWeightFunction\" -> \"$*globalWeightFunction\", \"LocalWeightFunction\" -> \"$*localWeightFunction\", \"NormalizerFunction\" -> \"$*normalizerFunction\"] ⟹\nLSAMonExtractTopics[\"NumberOfTopics\" -> $*numberOfTopics, Method -> \"$*method\", \"MaxSteps\" -> $*maxSteps, \"MinNumberOfDocumentsPerTerm\" -> $*minNumberOfDocumentsPerTerm] ⟹\nLSAMonEchoTopicsTable[\"NumberOfTerms\" -> $*topicsTableNumberOfTerms] ⟹\nLSAMonEchoStatisticalThesaurus[ \"Words\" -> $*statThesaurusWords];"
-      },
-      "Raku": {
-        "Template": "my $lsaObj = ML::LatentSemanticAnalyzer.new\n.make-document-term-matrix(docs=>$*textData,\n                           stop-words=>$*stopWords,\n                           stemming-rules=>$*stemmingRules,\n                           min-length=>3)\n.apply-term-weight-functions(global-weight-func=>\"$*globalWeightFunction\",\n\t\t\t\t\t\t   local-weight-func=>\"$*localWeightFunction\",\n\t\t\t\t\t\t   normalizer-func=>\"$*normalizerFunction\")\n.extract-topics(number-of-topics=>$*numberOfTopics, min-number-of-documents-per-term=>$*minNumberOfDocumentsPerTerm, method=>\"$*method\", max-steps=>$*maxSteps)\n.echo-topics-interpretation(number-of-terms=>$*topicsTableNumberOfTerms, wide-form=>True)\n.echo-statistical-thesaurus(terms=>$*statThesaurusWords,\n\t\t\t\t\t\t  wide-form=>True,\n\t\t\t\t\t\t  number-of-nearest-neighbors=>12,\n\t\t\t\t\t\t  method=>\"cosine\",\n\t\t\t\t\t\t  echo-function=>&put)"
-      },
-      "Python": {
-        "Template": "lsaObj = (LatentSemanticAnalyzer()\n.make_document_term_matrix(docs=$*textData,\n                           stop_words=$*stopWords,\n                           stemming_rules=$*stemmingRules,\n                           min_length=3)\n.apply_term_weight_functions(global_weight_func=\"$*globalWeightFunction\",\n\t\t\t\t\t\t   local_weight_func=\"$*localWeightFunction\",\n\t\t\t\t\t\t   normalizer_func=\"$*normalizerFunction\")\n.extract_topics(number_of_topics=$*numberOfTopics, min_number_of_documents_per_term=$*minNumberOfDocumentsPerTerm, method=\"$*method\", max_steps = $*maxSteps)\n.echo_topics_interpretation(number_of_terms=$*topicsTableNumberOfTerms, wide_form=True)\n.echo_statistical_thesaurus(terms=stemmerObj.stemWords($*statThesaurusWords),\n\t\t\t\t\t\t  wide_form=True,\n\t\t\t\t\t\t  number_of_nearest_neighbors=12,\n\t\t\t\t\t\t  method=\"cosine\",\n\t\t\t\t\t\t  echo_function=lambda x: print(x.to_string())))"
-      },
-      "R": {
-        "Template": "lsaObj <-\nLSAMonUnit($*textData) %>%\nLSAMonMakeDocumentTermMatrix(stemWordsQ = $*stemmingRules, stopWords = $*stopWords) %>%\nLSAMonEchoDocumentTermMatrixStatistics(logBase = 10) %>%\nLSAMonApplyTermWeightFunctions(globalWeightFunction = \"$*globalWeightFunction\", localWeightFunction = \"$*localWeightFunction\", normalizerFunction = \"$*normalizerFunction\") %>%\nLSAMonExtractTopics(numberOfTopics = $*numberOfTopics, method = \"$*method\", maxSteps = $*maxSteps, minNumberOfDocumentsPerTerm = $*minNumberOfDocumentsPerTerm) %>%\nLSAMonEchoTopicsTable(numberOfTerms = $*topicsTableNumberOfTerms, wideFormQ = TRUE) %>%\nLSAMonEchoStatisticalThesaurus(words = $*statThesaurusWords)"
       }
     },
     "Shortcuts": {
       "All": {
-        "LatentSemanticAnalysis": "LatentSemanticAnalysis",
-        "LSA": "LatentSemanticAnalysis",
-        "LSAMon": "LatentSemanticAnalysis"
+        "QR": "QuantileRegression",
+        "QuantileRegression": "QuantileRegression"
       }
     },
-    "Questions": {
-      "Statistical thesaurus words": {
-        "TypePattern": "{_String..}",
-        "Threshold": "0.75",
-        "Parameter": "statThesaurusWords"
+    "Templates": {
+      "Python": {
+        "Template": "\"Not implemented (use QRMon)\""
       },
-      "Which dataset to use": {
-        "Parameter": "textData",
-        "Threshold": "0.35",
-        "TypePattern": "_String"
+      "R": {
+        "Template": "\"Not implemented\""
       },
-      "Number of terms in the topics table": {
-        "TypePattern": "_?IntegerQ",
-        "Threshold": "0.75",
-        "Parameter": "topicsTableNumberOfTerms"
-      },
-      "Which words to use for statistical thesaurus": {
-        "Parameter": "statThesaurusWords",
-        "TypePattern": "{_String..}",
-        "Threshold": "0.15"
-      },
-      "Which method": {
-        "Parameter": "method",
-        "TypePattern": "_String",
-        "Threshold": "0.5",
-        "ContextWordsToRemove": "{\"method\", \"algorithm\"}"
-      },
-      "How many topics to extract": {
-        "TypePattern": "_Integer",
-        "Threshold": "0.45",
-        "Parameter": "numberOfTopics",
-        "ContextWordsToRemove": "{\"topics\"}"
-      },
-      "Which collection of texts": {
-        "Threshold": "0.35",
-        "Parameter": "textData",
-        "TypePattern": "_String"
-      },
-      "Apply stemming": {
-        "TypePattern": "_?BooleanQ",
-        "Parameter": "stemmingRules",
-        "Threshold": "0.75"
-      },
-      "Which dimension reduction method": {
-        "ContextWordsToRemove": "{\"method\", \"algorithm\"}",
-        "Threshold": "0.5",
-        "Parameter": "method",
-        "TypePattern": "_String"
-      },
-      "Thesaurus words to show": {
-        "TypePattern": "{_String..}",
-        "Parameter": "statThesaurusWords",
-        "Threshold": "0.15"
-      },
-      "Which topic extraction method": {
-        "Threshold": "0.5",
-        "Parameter": "method",
-        "TypePattern": "_String",
-        "ContextWordsToRemove": "{\"method\", \"algorithm\"}"
-      },
-      "Which text corpus": {
-        "Parameter": "textData",
-        "Threshold": "0.35",
-        "TypePattern": "_String"
-      },
-      "Show topics table": {
-        "TypePattern": "_?BooleanQ",
-        "Parameter": "showTopicsTableQ",
-        "Threshold": "0.75"
-      },
-      "Thesaurus words": {
-        "Threshold": "0.15",
-        "TypePattern": "{_String..}",
-        "Parameter": "statThesaurusWords"
-      },
-      "How many topics": {
-        "TypePattern": "_Integer",
-        "ContextWordsToRemove": "{\"topics\"}",
-        "Threshold": "0.45",
-        "Parameter": "numberOfTopics"
-      },
-      "Delete stop words": {
-        "Parameter": "stopWords",
-        "TypePattern": "_?BooleanQ",
-        "Threshold": "0.75"
-      }
-    },
-    "Defaults": {
-      "All": {
-        "globalWeightFunction": "IDF",
-        "removeStopWordsQ": "True",
-        "localWeightFunction": "None",
-        "stopWords": "Automatic",
-        "textData": "None",
-        "maxSteps": "16",
-        "showTopicsTableQ": "True",
-        "method": "SVD",
-        "numberOfTopics": "40",
-        "statThesaurusWords": "None",
-        "thesaurusWords": "None",
-        "minNumberOfDocumentsPerTerm": "20",
-        "normalizerFunction": "Cosine",
-        "stemmingRules": "Automatic",
-        "topicsTableNumberOfTerms": "10"
+      "WL": {
+        "Template": "Module[{qrData,aQRFuncs,aQRPlotData},\nqrData = $*dataset;\nqrData = N@Which[ Head[qrData] === TemporalData, QuantityMagnitude[qrData[\"Path\"]], VectorQ[qrData], Transpose[{Range@Length@qrData, qrData}], True, qrData];\nEcho[ResourceFunction[\"RecordsSummary\"][qrData],\"data summary:\"];\naQRFuncs = AssociationThread[ $*probs, ResourceFunction[\"QuantileRegression\"][qrData, $*knots, $*probs, InterpolationOrder->$*intOrder]];\naQRPlotData = Prepend[(Transpose[{qrData[[All, 1]], #1 /@ qrData[[All, 1]]}] &) /@ aQRFuncs, \"data\" -> qrData];\nEcho[ListPlot[Values[aQRPlotData], Joined -> Prepend[Table[True, Length[aQRPlotData]-1], False], PlotLegends -> Keys[aQRPlotData], PlotTheme -> \"Detailed\", FrameLabel -> {\"Regressor\", \"Value\"}, ImageSize -> Medium],\"regression quantiles:\"];\nEcho[Map[Function[{qFunc},\nDateListPlot[\nMap[{#[[1]], (qFunc[#[[1]]] - #[[2]])/#[[2]]} &, qrData], Joined -> False, PlotRange -> All, Filling -> Axis, PlotTheme -> \"Detailed\", ImageSize -> Medium]], aQRFuncs],\"errors:\"];\n]"
       }
     }
   },
   "RandomTabularDataset": {
-    "Templates": {
-      "WL": {
-        "Template": "ResourceFunction[\"RandomTabularDataset\"][{$*nrow, $*ncol}, \"ColumnNamesGenerator\" -> $*columnNamesGenerator, \"Form\" -> \"$*form\", \"MaxNumberOfValues\" -> $*maxNumberOfValues, \"MinNumberOfValues\" -> $*minNumberOfValues, \"RowKeys\" -> $*rowKeys]"
+    "Defaults": {
+      "All": {
+        "columnNamesGenerator": "Automatic",
+        "form": "Wide",
+        "generators": "Automatic",
+        "maxNumberOfValues": "Automatic",
+        "minNumberOfValues": "Automatic",
+        "ncol": "Automatic",
+        "nrow": "Automatic",
+        "pointwiseGeneration": false,
+        "rowKeys": false
+      }
+    },
+    "Parameters": {
+      "columnNamesGenerator": {
+        "Parameter": "columnNamesGenerator",
+        "Questions": [
+          "Which is the column name generator",
+          "What is the column name generator"
+        ],
+        "Threshold": 0.5e0,
+        "TypePattern": "_String"
       },
+      "form": {
+        "Parameter": "form",
+        "Questions": [
+          "Which format",
+          "Which form",
+          "What kind of form",
+          "What kind of format"
+        ],
+        "Threshold": 0.5e0,
+        "TypePattern": "_String"
+      },
+      "generators": {
+        "Parameter": "generators",
+        "Questions": [
+          "Which value generators",
+          "What are the value generators",
+          "What are the generators",
+          "Which generators"
+        ],
+        "Threshold": 0.5e0,
+        "TypePattern": "{_String..}"
+      },
+      "maxNumberOfValues": {
+        "Parameter": "maxNumberOfValues",
+        "Questions": [
+          "Max number values",
+          "At most how many of values",
+          "Number of values",
+          "Maximum number of values"
+        ],
+        "Threshold": 0.5e0,
+        "TypePattern": "_Integer"
+      },
+      "minNumberOfValues": {
+        "Parameter": "minNumberOfValues",
+        "Questions": [
+          "At least how many of values",
+          "Min number values",
+          "Minimum number of values"
+        ],
+        "Threshold": 0.5e0,
+        "TypePattern": "_Integer"
+      },
+      "ncol": {
+        "Parameter": "ncol",
+        "Questions": [
+          "Columns count",
+          "What number of columns",
+          "How many columns"
+        ],
+        "Threshold": 0.5e0,
+        "TypePattern": "_Integer"
+      },
+      "nrow": {
+        "Parameter": "nrow",
+        "Questions": [
+          "What number of rows",
+          "How many rows",
+          "Rows count"
+        ],
+        "Threshold": 0.5e0,
+        "TypePattern": "_Integer"
+      }
+    },
+    "Shortcuts": {
+      "All": {
+        "RandomDataGeneration": "RandomTabularDataset",
+        "RandomDataset": "RandomTabularDataset",
+        "RandomDatasetGeneration": "RandomTabularDataset",
+        "RandomTabularDataset": "RandomTabularDataset"
+      }
+    },
+    "Templates": {
       "Python": {
         "Template": "print(\"Example API -- no actual implementation !!!\")\n            RandomDataFrame(nrow = $*nrow, ncol = $*ncol, columnNamesGenerator = $*columnNamesGenerator, form =  \"$*form\", maxNumberOfValues = $*maxNumberOfValues, minNumberOfValues = $*minNumberOfValues, rowNamesQ = $*rowKeys)"
       },
@@ -868,149 +752,80 @@
       },
       "Raku": {
         "Template": "random-tabular-dataset($*nrow, $*ncol, \"column-names-generator\" => $*columnNamesGenerator, \"form\" => \"$*form\", \"max-number-of-values\" => $*maxNumberOfValues, \"min-number-of-values\" => $*minNumberOfValues, \"row-names\" => $*rowKeys)"
+      },
+      "WL": {
+        "Template": "ResourceFunction[\"RandomTabularDataset\"][{$*nrow, $*ncol}, \"ColumnNamesGenerator\" -> $*columnNamesGenerator, \"Form\" -> \"$*form\", \"MaxNumberOfValues\" -> $*maxNumberOfValues, \"MinNumberOfValues\" -> $*minNumberOfValues, \"RowKeys\" -> $*rowKeys]"
       }
-    },
+    }
+  },
+  "Recommendations": {
     "Defaults": {
       "All": {
-        "columnNamesGenerator": "Automatic",
-        "ncol": "Automatic",
-        "generators": "Automatic",
-        "rowKeys": "False",
-        "maxNumberOfValues": "Automatic",
-        "pointwiseGeneration": "False",
-        "minNumberOfValues": "Automatic",
-        "form": "Wide",
-        "nrow": "Automatic"
+        "dataset": "None",
+        "nrecs": 12,
+        "prof": "None"
       }
     },
-    "Questions": {
-      "At least how many of values": {
-        "Parameter": "minNumberOfValues",
-        "TypePattern": "_Integer",
-        "Threshold": "0.5"
+    "Parameters": {
+      "data": {
+        "Parameter": "data",
+        "Questions": [
+          "What is the profile"
+        ],
+        "Threshold": 0.35e0,
+        "TypePattern": "{_String..}"
       },
-      "How many rows": {
-        "Threshold": "0.5",
-        "TypePattern": "_Integer",
-        "Parameter": "nrow"
+      "dataset": {
+        "Parameter": "dataset",
+        "Questions": [
+          "Which data to use",
+          "Which dataset to use",
+          "Over which dataset",
+          "Over which data",
+          "Which data"
+        ],
+        "Threshold": 0.35e0,
+        "TypePattern": "_String"
       },
-      "What number of columns": {
-        "Parameter": "ncol",
-        "TypePattern": "_Integer",
-        "Threshold": "0.5"
-      },
-      "What kind of form": {
-        "Threshold": "0.5",
-        "TypePattern": "_String",
-        "Parameter": "form"
-      },
-      "Minimum number of values": {
-        "Parameter": "minNumberOfValues",
-        "TypePattern": "_Integer",
-        "Threshold": "0.5"
-      },
-      "How many columns": {
-        "TypePattern": "_Integer",
-        "Parameter": "ncol",
-        "Threshold": "0.5"
-      },
-      "How to generate the column names": {
-        "Threshold": "0.5",
-        "TypePattern": "_Integer",
-        "Parameter": "columnNamesGenerator"
-      },
-      "Which is the column name generator": {
-        "Parameter": "columnNamesGenerator",
-        "TypePattern": "_String",
-        "Threshold": "0.5"
-      },
-      "At most how many of values": {
-        "Parameter": "maxNumberOfValues",
-        "Threshold": "0.5",
+      "nrecs": {
+        "Parameter": "nrecs",
+        "Questions": [
+          "How many results",
+          "What number of top recommendations",
+          "What number of top results",
+          "How many recommendations"
+        ],
+        "Threshold": 0.35e0,
         "TypePattern": "_Integer"
       },
-      "What are the value generators": {
-        "Threshold": "0.5",
-        "TypePattern": "{_String..}",
-        "Parameter": "generators"
-      },
-      "Which format": {
-        "Threshold": "0.5",
-        "TypePattern": "_String",
-        "Parameter": "form"
-      },
-      "What are the generators": {
-        "TypePattern": "{_String..}",
-        "Threshold": "0.5",
-        "Parameter": "generators"
-      },
-      "Which form": {
-        "TypePattern": "_String",
-        "Parameter": "form",
-        "Threshold": "0.5"
-      },
-      "What number of rows": {
-        "TypePattern": "_Integer",
-        "Parameter": "nrow",
-        "Threshold": "0.5"
-      },
-      "Which generators": {
-        "Threshold": "0.5",
-        "TypePattern": "{_String..}",
-        "Parameter": "generators"
-      },
-      "Max number values": {
-        "Threshold": "0.5",
-        "TypePattern": "_Integer",
-        "Parameter": "maxNumberOfValues"
-      },
-      "Number of values": {
-        "TypePattern": "_Integer",
-        "Threshold": "0.5",
-        "Parameter": "maxNumberOfValues"
-      },
-      "What kind of format": {
-        "TypePattern": "_String",
-        "Threshold": "0.5",
-        "Parameter": "form"
-      },
-      "Rows count": {
-        "Parameter": "nrow",
-        "TypePattern": "_Integer",
-        "Threshold": "0.5"
-      },
-      "Columns count": {
-        "TypePattern": "_Integer",
-        "Threshold": "0.5",
-        "Parameter": "ncol"
-      },
-      "Min number values": {
-        "Parameter": "minNumberOfValues",
-        "TypePattern": "_Integer",
-        "Threshold": "0.5"
-      },
-      "Which value generators": {
-        "TypePattern": "{_String..}",
-        "Threshold": "0.5",
-        "Parameter": "generators"
-      },
-      "Maximum number of values": {
-        "TypePattern": "_Integer",
-        "Threshold": "0.5",
-        "Parameter": "maxNumberOfValues"
-      },
-      "What is the column name generator": {
-        "TypePattern": "_String",
-        "Parameter": "columnNamesGenerator",
-        "Threshold": "0.5"
+      "prof": {
+        "Parameter": "prof",
+        "Questions": [
+          "Which profile to use",
+          "Which profile"
+        ],
+        "Threshold": 0.35e0,
+        "TypePattern": "{_String..}"
       }
     },
     "Shortcuts": {
       "All": {
-        "RandomDatasetGeneration": "RandomTabularDataset",
-        "RandomDataset": "RandomTabularDataset",
-        "RandomTabularDataset": "RandomTabularDataset",
-        "RandomDataGeneration": "RandomTabularDataset"
+        "Recommendations": "Recommendations",
+        "SMRMon": "Recommendations"
+      }
+    },
+    "Templates": {
+      "Python": {
+        "Template": "smrObj = (SparseMatrixRecommender()\n.create_from_wide_form(data = $*dataset, item_column_name='id', columns=None, add_tag_types_to_column_names=True, tag_value_separator=':')\n.apply_term_weight_functions(global_weight_func = 'IDF', local_weight_func = 'None', normalizer_func = 'Cosine')\n.recommend_by_profile(profile=$*prof, nrecs=$*nrecs)\n.join_across(data=$*dataset, on='id')\n.echo_value())"
+      },
+      "R": {
+        "Template": "smrObj <-\nSMRMonUnit() %>%\nSMRMonCreate( data = $*dataset) %>%\nSMRMonRecommendByProfile( profile = $*prof, nrecs = $*nrecs) %>%\nSMRMonJoinAcross( data = $*dataset) %>%\nSMRMonEchoValue()"
+      },
+      "Raku": {
+        "Template": "my $smrObj = ML::SparseMatrixRecommender.new\n.create-from-wide-form($*dataset, item-column-name='id', :add-tag-types-to-column-names, tag-value-separator=':')\n.apply-term-weight-functions('IDF', 'None', 'Cosine')\n.recommend-by-profile($*prof, $*nrecs, :!normalize)\n.join-across($*dataset)\n.echo-value();"
+      },
+      "WL": {
+        "Template": "smrObj=\nSMRMonUnit[]⟹\nSMRMonCreate[$*dataset]⟹\nSMRMonRecommendByProfile[$*prof, $*nrecs]⟹\nSMRMonJoinAcross[$*dataset]⟹\nSMRMonEchoValue[];"
       }
     }
   }
