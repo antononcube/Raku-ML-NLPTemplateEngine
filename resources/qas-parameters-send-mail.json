@@ -1,77 +1,65 @@
 {
   "SendMail": {
-    "Questions": {
-      "What it the body": {
-        "Parameter": "body",
-        "TypePattern": "_String",
-        "Threshold": 0.35,
-        "ContextWordsToRemove": "{\"content\", \"body\"}"
-      },
-      "What it the content": {
-        "Parameter": "body",
-        "TypePattern": "_String",
-        "Threshold": 0.35,
-        "ContextWordsToRemove": "{\"content\", \"body\"}"
-      },
-      "Which files to attach": {
-        "Parameter": "body",
-        "TypePattern": "{_String..}",
-        "Threshold": 0.35,
-        "ContextWordsToRemove": "{\"content\", \"body\"}"
-      },
-      "Who the email is from": {
-        "Parameter": "from",
-        "TypePattern": "{_String..}",
-        "Threshold": 0.35,
-        "ContextWordsToRemove": "{\"from\", \"email\", \"mail\", \"send\", \"it\", \"recipient\", \"addressee\", \"address\"}"
-      },
-      "Who is it from": {
-        "Parameter": "from",
-        "TypePattern": "{_String..}",
-        "Threshold": 0.35,
-        "ContextWordsToRemove": "{\"from\", \"email\", \"mail\", \"send\", \"it\", \"recipient\", \"addressee\", \"address\"}"
-      },
-      "Who is the receiver": {
-        "Parameter": "to",
-        "TypePattern": "{_String..}",
-        "Threshold": 0.35,
-        "ContextWordsToRemove": "{\"to\", \"email\", \"mail\", \"send\", \"it\", \"recipient\", \"addressee\", \"address\"}"
-      },
-      "Which email address": {
-        "Parameter": "to",
-        "TypePattern": "{_String..}",
-        "Threshold": 0.35,
-        "ContextWordsToRemove": "{\"to\", \"email\", \"mail\", \"send\", \"it\", \"recipient\", \"addressee\", \"address\"}"
-      },
-      "Who to send it to": {
-        "Parameter": "to",
-        "TypePattern": "{_String..}",
-        "Threshold": 0.35,
-        "ContextWordsToRemove": "{\"to\", \"email\", \"mail\", \"send\", \"it\", \"recipient\", \"addressee\", \"address\"}"
-      },
-      "Who to send the email to": {
-        "Parameter": "to",
-        "TypePattern": "{_String..}",
-        "Threshold": 0.35,
-        "ContextWordsToRemove": "{\"to\", \"email\", \"mail\", \"send\", \"it\", \"recipient\", \"addressee\", \"address\"}"
-      },
-      "What it the title": {
-        "Parameter": "subject",
-        "TypePattern": "_String",
-        "Threshold": 0.4,
-        "ContextWordsToRemove": "{\"subject\", \"title\"}"
-      },
-      "What subject": {
-        "Parameter": "subject",
-        "TypePattern": "_String",
-        "Threshold": 0.4,
-        "ContextWordsToRemove": "{\"subject\", \"title\"}"
-      },
-      "Which api key": {
+    "Parameters": {
+      "apiKey": {
+        "ContextWordsToRemove": "{\"api\", \"key\"}",
         "Parameter": "apiKey",
-        "TypePattern": "{_String..}",
+        "Questions": [
+          "Which api key"
+        ],
         "Threshold": 0.45,
-        "ContextWordsToRemove": "{\"api\", \"key\"}"
+        "TypePattern": "{_String..}"
+      },
+      "attachedFiles": {
+        "ContextWordsToRemove": "{\"content\", \"body\"}",
+        "Parameter": "attachedFiles",
+        "Questions": [
+          "Which files to attach"
+        ],
+        "Threshold": 0.35,
+        "TypePattern": "{_String..}"
+      },
+      "body": {
+        "ContextWordsToRemove": "{\"content\", \"body\"}",
+        "Parameter": "body",
+        "Questions": [
+          "What it the content",
+          "What it the body"
+        ],
+        "Threshold": 0.35,
+        "TypePattern": "_String"
+      },
+      "from": {
+        "ContextWordsToRemove": "{\"from\", \"email\", \"mail\", \"send\", \"it\", \"recipient\", \"addressee\", \"address\"}",
+        "Parameter": "from",
+        "Questions": [
+          "Who is it from",
+          "Who the email is from"
+        ],
+        "Threshold": 0.35,
+        "TypePattern": "{_String..}"
+      },
+      "subject": {
+        "ContextWordsToRemove": "{\"subject\", \"title\"}",
+        "Parameter": "subject",
+        "Questions": [
+          "What subject",
+          "What it the title"
+        ],
+        "Threshold": 0.4,
+        "TypePattern": "_String"
+      },
+      "to": {
+        "ContextWordsToRemove": "{\"to\", \"email\", \"mail\", \"send\", \"it\", \"recipient\", \"addressee\", \"address\"}",
+        "Parameter": "to",
+        "Questions": [
+          "Who is the receiver",
+          "Who to send it to",
+          "Which email address",
+          "Who to send the email to"
+        ],
+        "Threshold": 0.35,
+        "TypePattern": "{_String..}"
       }
     },
     "Templates": {
@@ -85,21 +73,21 @@
         "Template": "SendMail[<|\"To\"->`to`,\"Subject\"->\"`subject`\",\"Body\"->`body`,\"AttachedFiles\"->`attachedFiles`|>]"
       }
     },
+    "Defaults": {
+      "All": {
+        "apiKey": "Automatic",
+        "attachedFiles": "None",
+        "body": "None",
+        "bodyHTML": "None",
+        "from": "Automatic",
+        "subject": "Attempt",
+        "to": "None"
+      }
+    },
     "Shortcuts": {
       "All": {
         "Emailing": "SendMail",
         "SendMail": "SendMail"
-      }
-    },
-    "Defaults": {
-      "All": {
-        "attachedFiles": "None",
-        "bodyHTML": "None",
-        "subject": "Attempt",
-        "apiKey": "Automatic",
-        "body": "None",
-        "to": "None",
-        "from": "Automatic"
       }
     }
   }
